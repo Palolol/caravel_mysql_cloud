@@ -1,0 +1,17 @@
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/php:8.3
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    network_mode: service:phpmyadmin
+
+  phpmyadmin:
+    image: phpmyadmin:5.2.3-apache
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: ${CLOUD_DB_HOST:-your-cloud-db-host.example.com}
+      PMA_PORT: ${CLOUD_DB_PORT:-3306}
+      PMA_ARBITRARY: "1"

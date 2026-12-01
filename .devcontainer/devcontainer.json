@@ -1,0 +1,26 @@
+{
+  "name": "Laravel + phpMyAdmin (Cloud DB)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [8000, 8081],
+  "portsAttributes": {
+    "8000": {
+      "label": "Laravel App",
+      "onAutoForward": "openBrowser"
+    },
+    "8081": {
+      "label": "phpMyAdmin",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash -c 'if [ ! -f artisan ] && [ ! -f laravel/artisan ]; then composer create-project laravel/laravel . --no-interaction; fi && [ -f .env ] || cp .env.example .env'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "onecentlin.laravel-blade"
+      ]
+    }
+  }
+}
