@@ -45,17 +45,37 @@ For Laravel, set these values in the app's `.env`:
 ```dotenv
 DB_CONNECTION=mysql
 DB_HOST=your-cloud-db-host.example.com
-DB_PORT=3306
+DB_PORT=15004
 DB_DATABASE=your_database_name
 DB_USERNAME=your_db_username
 DB_PASSWORD=your_db_password
 ```
 
-For phpMyAdmin, `CLOUD_DB_HOST` in the root `.env` is used when Compose starts,
-but that ignored file is not included in a new Codespace. You can instead enter
-the cloud host in phpMyAdmin's server field when logging in; `PMA_ARBITRARY` is
-enabled. Allow inbound connections from Codespaces in your cloud database's
-firewall and configure TLS if your provider requires it.
+For phpMyAdmin, use Sabay's **External Connection** hostname, not the internal
+RunApp hostname ending in `.mysql.sabay.com`. Find the external hostname in the
+Sabay database page under **External Connection → Command Line**: copy only the
+hostname after `-h` (without the command flags).
+
+Set that hostname and port in the root `.env` file in the Codespace:
+
+```dotenv
+CLOUD_DB_HOST=your-external-hostname-from-sabay
+CLOUD_DB_PORT=15004
+```
+
+Replace the example hostname with the exact external hostname from Sabay. The
+root `.env` is ignored by Git and is not included in a new Codespace, so set
+these values in each Codespace. Recreate phpMyAdmin so it picks up the values:
+
+```bash
+docker compose -f .devcontainer/docker-compose.yml up -d --force-recreate phpmyadmin
+```
+
+Open the forwarded **8081** port. With `PMA_HOST` and `PMA_PORT` configured,
+phpMyAdmin connects to the external host on port `15004`; log in with your
+database username and password. Do not commit credentials. Allow inbound
+connections from Codespaces in Sabay's database firewall and configure TLS if
+the provider requires it.
 
 ## Run a standalone PHP file
 
