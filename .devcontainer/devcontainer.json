@@ -14,7 +14,8 @@
       "onAutoForward": "notify"
     }
   },
-  "postCreateCommand": "bash -c 'if [ ! -f artisan ] && [ ! -f laravel/artisan ]; then composer create-project laravel/laravel . --no-interaction; fi && [ -f .env ] || cp .env.example .env'",
+  "postCreateCommand": "bash -c 'if [ ! -f artisan ]; then composer create-project laravel/laravel temp-laravel --no-interaction && shopt -s dotglob && mv temp-laravel/* . && rmdir temp-laravel; fi && [ -f .env ] || cp .env.example .env'",
+  "postStartCommand": "nohup php artisan serve --host=0.0.0.0 --port=8000 > /tmp/laravel.log 2>&1 &",
   "customizations": {
     "vscode": {
       "extensions": [
