@@ -3,19 +3,24 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "forwardPorts": [8000, 8081],
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+  "forwardPorts": [8000, "phpmyadmin:80"],
   "portsAttributes": {
     "8000": {
       "label": "Laravel App",
       "onAutoForward": "openBrowser"
     },
-    "8081": {
+    "phpmyadmin:80": {
       "label": "phpMyAdmin",
       "onAutoForward": "notify"
     }
   },
-  "postCreateCommand": "bash -c 'if [ ! -f artisan ]; then composer create-project laravel/laravel temp-laravel --no-interaction && shopt -s dotglob && mv temp-laravel/* . && rmdir temp-laravel; fi && [ -f .env ] || cp .env.example .env'",
-  "postStartCommand": "nohup php artisan serve --host=0.0.0.0 --port=8000 > /tmp/laravel.log 2>&1 &",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "nohup bash -c 'php artisan config:clear && php artisan serve --host=0.0.0.0 --port=8000' > /tmp/laravel.log 2>&1 &",
   "customizations": {
     "vscode": {
       "extensions": [

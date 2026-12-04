@@ -1,10 +1,11 @@
 services:
   app:
-    image: mcr.microsoft.com/devcontainers/php:8.3
+    build:
+      context: .
+      dockerfile: Dockerfile
     volumes:
       - ../..:/workspaces:cached
     command: sleep infinity
-    network_mode: service:phpmyadmin
 
   phpmyadmin:
     image: phpmyadmin:5.2.3-apache
@@ -12,6 +13,6 @@ services:
     ports:
       - "8081:80"
     environment:
-      PMA_HOST: ${CLOUD_DB_HOST:-mysql -u root -p -h 1fvyo1mx2txy78.sabay.com}
+      PMA_HOST: ${CLOUD_DB_HOST:-1fvyo1mx2txy78.sabay.com}
       PMA_PORT: ${CLOUD_DB_PORT:-15004}
       PMA_ARBITRARY: "1"
