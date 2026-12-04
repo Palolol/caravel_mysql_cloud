@@ -10,8 +10,6 @@ services:
   phpmyadmin:
     image: phpmyadmin:5.2.3-apache
     restart: unless-stopped
-    ports:
-      - "8081:80"
     environment:
       PMA_HOST: ${CLOUD_DB_HOST:-1fvyo1mx2txy78.sabay.com}
       PMA_PORT: ${CLOUD_DB_PORT:-15004}

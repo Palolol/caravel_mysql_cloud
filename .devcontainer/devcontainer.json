@@ -8,19 +8,19 @@
       "version": "lts"
     }
   },
-  "forwardPorts": [8000, "phpmyadmin:80"],
+  "forwardPorts": [8000, 8081],
   "portsAttributes": {
     "8000": {
       "label": "Laravel App",
       "onAutoForward": "openBrowser"
     },
-    "phpmyadmin:80": {
+    "8081": {
       "label": "phpMyAdmin",
       "onAutoForward": "notify"
     }
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
-  "postStartCommand": "nohup bash -c 'pkill -f \"php artisan serve\" || true; [ -f .env ] || cp .env.example .env; if ! grep -qE \"^APP_KEY=\" .env; then echo \"APP_KEY=\" >> .env; fi; if grep -qE \"^APP_KEY=[[:space:]]*\\r?$\" .env; then php artisan key:generate --force; fi; php artisan config:clear; php artisan serve --host=0.0.0.0 --port=8000' > /tmp/laravel.log 2>&1 &",
+  "postStartCommand": "nohup bash -c 'pkill -f \"artisan serve\" || true; pkill -f \"pma-proxy.php\" || true; [ -f .env ] || cp .env.example .env; if ! grep -qE \"^APP_KEY=\" .env; then echo \"APP_KEY=\" >> .env; fi; if grep -qE \"^APP_KEY=[[:space:]]*\\r?$\" .env; then php -d xdebug.mode=off artisan key:generate --force; fi; php -d xdebug.mode=off .devcontainer/pma-proxy.php tcp://phpmyadmin:80 > /tmp/pma-proxy.log 2>&1 & php -d xdebug.mode=off artisan config:clear; php -d xdebug.mode=off artisan serve --host=0.0.0.0 --port=8000' > /tmp/laravel.log 2>&1 &",
   "customizations": {
     "vscode": {
       "extensions": [
