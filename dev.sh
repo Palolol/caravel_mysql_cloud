@@ -41,6 +41,7 @@ else
   echo "Warning: phpMyAdmin not reachable on phpmyadmin:80 or 127.0.0.1:80."
 fi
 
+rm -f public/hot
 "${PHP_CLI[@]}" artisan config:clear
 
 echo "Starting Laravel on http://0.0.0.0:8000 (forwarded port 8000)..."
