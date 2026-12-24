@@ -68,16 +68,16 @@ class CategoryController extends Controller
     public function update(Request $request, string $id)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'required|string',
+            'name' => 'required|string|min:3|max:255',
+            'description' => 'required|string|min:3|max:255',
         ]);
 
         $category = Category::findOrFail($id);
         $category->update($validated);
 
         return redirect()
-            ->route('category.list')
-            ->with('category_update', 'Category updated successfully.');
+            ->route('category.edit', $category->id)
+            ->with('category_update', 'Category is updated.');
     }
 
     /**

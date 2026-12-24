@@ -6,6 +6,13 @@
 @section('content')
     <h1>Edit category</h1>
 
+    @if (Session::has('category_update'))
+    <div class="alert alert-primary alert-dismissible fade show" role="alert">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <strong>Primary!</strong> {{ session('category_update') }}
+    </div>
+    @endif
+
     @if ($errors->any())
     <div class="alert alert-danger">
         <strong>Something is Wrong</strong>
