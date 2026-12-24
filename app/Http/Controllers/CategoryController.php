@@ -90,6 +90,6 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('category.list')
-            ->with('category_delete', 'Category deleted successfully.');
+            ->with('category_delete', 'Category is deleted.');
     }
 }

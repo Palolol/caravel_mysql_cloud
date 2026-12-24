@@ -52,7 +52,7 @@
                 <a class="btn btn-primary btn-sm" href="{{ route('category.edit', $category->id) }}">Edit</a>
             </td>
             <td>
-                <form action="{{ route('category.delete', $category->id) }}" method="POST" onsubmit="return confirmAction()">
+                <form action="{{ route('category.delete', $category->id) }}" method="POST">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-danger btn-sm delete">Delete</button>
@@ -63,9 +63,40 @@
     </tbody>
 </table>
 <script>
-    function confirmAction() {
-        return confirm("Are you sure to delete?");
-    }
+    $(".delete").click(function(e) {
+        e.preventDefault();
+        var form = $(this).closest('form');
+        if (typeof $.fn.dialog !== 'function') {
+            if (confirm("Are you sure ?")) {
+                form.submit();
+            }
+            return false;
+        }
+        $('<div></div>').appendTo('body')
+            .html('<div><h6>Are you sure ?</h6></div>')
+            .dialog({
+                modal: true,
+                title: 'Delete message',
+                zIndex: 10000,
+                autoOpen: true,
+                width: 'auto',
+                resizable: false,
+                buttons: {
+                    Yes: function() {
+                        $(this).dialog('close');
+                        form.submit();
+                    },
+                    No: function() {
+                        $(this).dialog('close');
+                        return false;
+                    }
+                },
+                close: function() {
+                    $(this).remove();
+                }
+            });
+        return false;
+    });
 </script>
 @else
 <p class="text-muted">No categories found. Click <strong>New</strong> to create one.</p>
