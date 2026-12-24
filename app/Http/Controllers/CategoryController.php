@@ -2,29 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-
-
-    public function index() {
+    public function index()
+    {
         $categories = Category::all();
+
         return view('category.index')->with('categories', $categories);
     }
-
-
 
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
+        return view('category.create');
     }
 
     /**
@@ -32,7 +30,16 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string|max:255',
+        ]);
+
+        Category::create($validated);
+
+        return redirect()
+            ->route('category.create')
+            ->with('category_create', 'Category is created.');
     }
 
     /**
@@ -40,7 +47,9 @@ class CategoryController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $category = Category::findOrFail($id);
+
+        return view('category.show')->with('category', $category);
     }
 
     /**
@@ -48,7 +57,9 @@ class CategoryController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $category = Category::findOrFail($id);
+
+        return view('category.edit')->with('category', $category);
     }
 
     /**
@@ -56,7 +67,17 @@ class CategoryController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+        ]);
+
+        $category = Category::findOrFail($id);
+        $category->update($validated);
+
+        return redirect()
+            ->route('category.list')
+            ->with('category_update', 'Category updated successfully.');
     }
 
     /**
@@ -64,6 +85,11 @@ class CategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $category = Category::findOrFail($id);
+        $category->delete();
+
+        return redirect()
+            ->route('category.list')
+            ->with('category_delete', 'Category deleted successfully.');
     }
 }
